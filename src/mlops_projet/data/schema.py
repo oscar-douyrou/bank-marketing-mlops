@@ -32,6 +32,7 @@ bank_schema = pa.DataFrameSchema(
         "y": pa.Column(str, pa.Check.isin(OUI_NON)),
     },
     strict=True,  # aucune colonne en plus, aucune en moins
+    unique_column_names=True,
 )
 
 
