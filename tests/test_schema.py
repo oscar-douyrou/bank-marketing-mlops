@@ -1,6 +1,6 @@
 import pandera.pandas as pa
 import pytest
-
+import pandas as pd
 from mlops_projet.data.load import load_bank_data
 from mlops_projet.data.schema import validate_bank_data
 
@@ -30,5 +30,11 @@ def test_age_negatif(df):
 def test_cible_inconnue(df):
     casse = df.copy()
     casse.loc[0, "y"] = "peut-etre"
+    with pytest.raises(pa.errors.SchemaErrors):
+        validate_bank_data(casse)
+
+def test_refuse_colonne_dupliquee(df):
+    casse = pd.concat([df, df[["age"]]], axis=1)
+
     with pytest.raises(pa.errors.SchemaErrors):
         validate_bank_data(casse)

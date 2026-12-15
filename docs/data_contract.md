@@ -6,6 +6,7 @@ Format : CSV, séparateur ;, exactement 17 colonnes
 Fréquence : un fichier après chaque campagne
 Version : 1.0
 Règles principales
+Chaque colonne doit avoir un nom unique.
 age entre 18 et 100 ; y vaut yes ou no
 catégories dans la liste connue (unknown autorisé)
 balance sans limite (un solde peut être négatif)

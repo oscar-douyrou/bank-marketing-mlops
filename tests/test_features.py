@@ -28,3 +28,13 @@ def test_meme_calcul_entrainement_et_prediction():
     client = df.iloc[0].drop(["duration", "y"]).to_dict()
     prediction = build_features(pd.DataFrame([client]))
     pd.testing.assert_frame_equal(entrainement, prediction)
+
+
+def test_a_un_credit():
+    df = load_bank_data().head(4).copy()
+    df["housing"] = ["no", "yes", "no", "yes"]
+    df["loan"] = ["no", "no", "yes", "yes"]
+
+    features = build_features(df)
+
+    assert features["a_un_credit"].tolist() == [0, 1, 1, 1]
